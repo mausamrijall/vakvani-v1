@@ -1,0 +1,12 @@
+/* Niotech template global overrides
+   The template's full stylesheet (main.css) plus vendor CSS
+   are imported in src/app/layout.tsx. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Smooth transitions for elements revealed on scroll (.wow) */
+.wow {
+  will-change: opacity, transform;
+}
