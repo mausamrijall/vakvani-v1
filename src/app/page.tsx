@@ -12,6 +12,8 @@ import Counter from "@/components/Counter";
 import WhatWeDo from "@/components/WhatWeDo";
 import Technology from "@/components/Technology";
 import PreviewScreens from "@/components/PreviewScreens";
+import CompanyLeadership from "@/components/CompanyLeadership";
+import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
@@ -34,6 +36,8 @@ export default function Home() {
         <WhatWeDo />
         <Technology />
         <PreviewScreens />
+        <CompanyLeadership />
+        <ContactSection />
       </main>
 
       <Footer />

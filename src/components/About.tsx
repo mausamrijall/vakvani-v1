@@ -84,7 +84,7 @@ export default function About() {
                 <a
                   className="theme-btn style2 wow fadeInUp"
                   data-wow-delay=".4s"
-                  href="#"
+                  href="#features"
                 >
                   Learn More <i className="fa-regular fa-arrow-right-long" />
                 </a>

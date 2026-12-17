@@ -1,8 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 type Theme = "dark" | "light";
+
+function subscribeTheme(callback: () => void) {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => observer.disconnect();
+}
+
+function getThemeSnapshot(): Theme {
+  return document.documentElement.getAttribute("data-theme") === "light"
+    ? "light"
+    : "dark";
+}
+
+function getServerThemeSnapshot(): Theme | null {
+  return null;
+}
 
 /**
  * Pill-shaped dark/light toggle. The choice is persisted to localStorage
@@ -12,22 +31,28 @@ type Theme = "dark" | "light";
  * before first paint.
  */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof document === "undefined") return "dark";
-    const saved = document.documentElement.getAttribute("data-theme");
-    return saved === "light" || saved === "dark" ? saved : "dark";
-  });
+  const theme = useSyncExternalStore<Theme | null>(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
 
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
+  const toggle = () => {
+    const next: Theme = getThemeSnapshot() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
     try {
-      localStorage.setItem("vv-theme", theme);
+      localStorage.setItem("vv-theme", next);
     } catch {
       /* ignore storage errors (private mode etc.) */
     }
-  }, [theme]);
+  };
 
-  const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
+  const title =
+    theme === null
+      ? "Toggle color theme"
+      : theme === "dark"
+        ? "Switch to light mode"
+        : "Switch to dark mode";
 
   return (
     <button
@@ -35,7 +60,7 @@ export default function ThemeToggle() {
       className="vv-toggle"
       onClick={toggle}
       aria-label="Toggle color theme"
-      title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      title={title}
     >
       <span className="vv-toggle__thumb" />
       <span className="vv-toggle__icon">

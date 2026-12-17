@@ -1,21 +1,21 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { counterStats } from "@/data/content";
+import { counterStats, type CounterStat } from "@/data/content";
 
-interface CounterItemProps {
-  value: number;
-  suffix: string;
-  label: string;
-  delay: string;
-}
-
-function CounterItem({ value, suffix, label, delay }: CounterItemProps) {
+function CounterItem({ badge, value, unit, label, delay }: CounterStat) {
   const numberRef = useRef<HTMLSpanElement>(null);
+  const isNumeric = typeof value === "number";
 
   useEffect(() => {
+    if (!isNumeric) return;
     const el = numberRef.current;
     if (!el) return;
+
+    if (value === 0) {
+      el.textContent = "0";
+      return;
+    }
 
     let raf = 0;
     const observer = new IntersectionObserver(
@@ -23,7 +23,7 @@ function CounterItem({ value, suffix, label, delay }: CounterItemProps) {
         if (!entry.isIntersecting) return;
         observer.disconnect();
 
-        const duration = 1800;
+        const duration = 1400;
         const start = performance.now();
 
         const tick = (now: number) => {
@@ -37,7 +37,7 @@ function CounterItem({ value, suffix, label, delay }: CounterItemProps) {
 
         raf = requestAnimationFrame(tick);
       },
-      { threshold: 0.4 },
+      { threshold: 0.35 },
     );
 
     observer.observe(el);
@@ -45,15 +45,20 @@ function CounterItem({ value, suffix, label, delay }: CounterItemProps) {
       observer.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [value]);
+  }, [isNumeric, value]);
 
   return (
     <div className="counter-box style1 wow fadeInUp" data-wow-delay={delay}>
+      <span className="vv-stat-badge">{badge}</span>
       <div className="counter">
-        <span ref={numberRef} className="counter-number">
-          0
-        </span>
-        <span className="plus">{suffix}</span>
+        {isNumeric ? (
+          <span ref={numberRef} className="counter-number">
+            {value}
+          </span>
+        ) : (
+          <span className="counter-number vv-stat-text">{value}</span>
+        )}
+        {unit && <span className="vv-stat-unit">{unit}</span>}
       </div>
       <p className="text">{label}</p>
     </div>
@@ -85,7 +90,7 @@ export default function Counter() {
 
             <div className="vv-stats-grid">
               {counterStats.map((stat) => (
-                <CounterItem key={stat.label} {...stat} />
+                <CounterItem key={stat.badge} {...stat} />
               ))}
             </div>
           </div>

@@ -3,17 +3,15 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Offcanvas from "./Offcanvas";
-import SearchPopup from "./SearchPopup";
 import ThemeToggle from "./ThemeToggle";
-import { BRAND, homeDemo, navLinks } from "@/data/content";
+import { BRAND, navLinks } from "@/data/content";
 
-const SECTION_IDS = ["about", "pricing", "testimonial", "blog"];
+const SECTION_IDS = ["features", "pricing", "screens", "company", "contact"];
 
 export default function Header() {
   const [sticky, setSticky] = useState(false);
   const [active, setActive] = useState("/");
   const [offOpen, setOffOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
     let raf = 0;
@@ -44,76 +42,72 @@ export default function Header() {
   const isNavActive = (href: string) =>
     href === active || (href === "/" && active === "/");
 
+  const scrollToSection = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    targetId: string,
+  ) => {
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    event.preventDefault();
+    el.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   return (
     <>
       <header className={`vv-header ${sticky ? "is-sticky" : ""}`}>
         <div className="vv-header__inner">
           {/* Brand */}
           <Link href="/" className="vv-brand" aria-label={`${BRAND} home`}>
-            <span className="vv-brand__mark">
-              <i className="fa-solid fa-bolt" />
+            <span className="vv-brand__mark vv-brand__mark--logo">
+              <img
+                src="/assets/aistudio/Gemini_Generated_Image_9fld2s9fld2s9fld_dfbb5160.jpeg"
+                alt={`${BRAND} logo`}
+                className="vv-brand__logo"
+              />
             </span>
             <span className="vv-brand__name">{BRAND}</span>
           </Link>
 
           {/* Center pill nav */}
           <nav className="vv-nav" aria-label="Primary">
-            <div className="vv-nav-home">
-              <a
-                href="#"
-                className={isNavActive("/") ? "active" : ""}
-                onClick={(e) => e.preventDefault()}
-                aria-current={isNavActive("/") ? "page" : undefined}
-              >
-                Home
-                <i className="fa-solid fa-angle-down" style={{ fontSize: 11 }} />
-              </a>
-              <div className="vv-mega">
-                <div className="vv-mega__grid">
-                  {homeDemo.map((demo) => (
-                    <a key={demo.title} href={demo.one} className="vv-mega__card">
-                      <img src={demo.img} alt={demo.title} />
-                      <span>{demo.title}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <Link
+              href="/#hero"
+              className={isNavActive("/") ? "active" : ""}
+              onClick={(e) => scrollToSection(e, "hero")}
+              aria-current={isNavActive("/") ? "page" : undefined}
+            >
+              Home
+            </Link>
 
             {navLinks.map((item) => (
-              <a
+              <Link
                 key={item.label}
-                href={item.href}
+                href={`/${item.href}`}
                 className={isNavActive(item.href) ? "active" : ""}
+                onClick={(e) => scrollToSection(e, item.href.slice(1))}
                 aria-current={isNavActive(item.href) ? "page" : undefined}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
           {/* Right actions */}
           <div className="vv-actions">
-            <button
-              type="button"
-              className="vv-search"
-              aria-label="Search"
-              onClick={() => setSearchOpen(true)}
-            >
-              <i className="fal fa-search" />
-            </button>
-
             <ThemeToggle />
 
-            <a href="#" className="vv-secondary">
-              Log in
-            </a>
-
-            <a href="#" className="vv-primary">
+            <Link
+              href="/#pricing"
+              className="vv-primary"
+              onClick={(e) => scrollToSection(e, "pricing")}
+            >
               <span className="vv-primary__full">Get Started Free</span>
               <span className="vv-primary__short">Get Started</span>
               <i className="fa-solid fa-arrow-right-long" />
-            </a>
+            </Link>
 
             <button
               type="button"
@@ -128,7 +122,6 @@ export default function Header() {
       </header>
 
       <Offcanvas open={offOpen} onClose={() => setOffOpen(false)} />
-      <SearchPopup open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }

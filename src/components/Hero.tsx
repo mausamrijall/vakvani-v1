@@ -1,13 +1,49 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import PhoneFrame from "./ui/PhoneFrame";
+
+const HERO_DEMO_WATCH_URL = "https://www.youtube.com/watch?v=kEXAUrGX78E";
+const HERO_DEMO_EMBED_URL =
+  "https://www.youtube.com/embed/kEXAUrGX78E?autoplay=1&rel=0&modestbranding=1";
 
 export default function Hero() {
   const stageRef = useRef<HTMLDivElement>(null);
   const dragStartRef = useRef<{ x: number; y: number; baseX: number; baseY: number } | null>(null);
   const offsetRef = useRef({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
+  const [activeSkill, setActiveSkill] = useState(0);
+
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveSkill((prev) => (prev + 1) % 4);
+    }, 2200);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!videoOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setVideoOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [videoOpen]);
 
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLElement>) => {
     const el = stageRef.current;
@@ -71,6 +107,7 @@ export default function Hero() {
 
   return (
     <section
+      id="hero"
       className="hero-section hero-3 bg-cover"
       style={{ backgroundImage: "url('/assets/images/hero/hero-bg.jpg')" }}
       onPointerMove={handlePointerMove}
@@ -81,40 +118,80 @@ export default function Hero() {
           <div className="col-xxl-7 col-xl-6">
             <div className="hero-content">
               <h6 className="wow fadeInUp">AI Voice Coach & Multi-Language Learning</h6>
-              <h1 className="wow fadeInUp" data-wow-delay=".3s">
-                Learn languages by{" "}
-                <span>speaking them.</span>
+              <h1 className="wow fadeInUp vv-hero-h1" data-wow-delay=".3s">
+                Master languages through{" "}
+                <span className="vv-hero-skills">
+                  <span
+                    className={`vv-hero-skill ${activeSkill === 0 ? "is-active" : ""}`}
+                    onMouseEnter={() => setActiveSkill(0)}
+                  >
+                    speaking
+                  </span>
+                  <span className="vv-hero-skill-sep">, </span>
+                  <span
+                    className={`vv-hero-skill ${activeSkill === 1 ? "is-active" : ""}`}
+                    onMouseEnter={() => setActiveSkill(1)}
+                  >
+                    reading
+                  </span>
+                  <span className="vv-hero-skill-sep">, </span>
+                  <span
+                    className={`vv-hero-skill ${activeSkill === 2 ? "is-active" : ""}`}
+                    onMouseEnter={() => setActiveSkill(2)}
+                  >
+                    listening
+                  </span>
+                  <span className="vv-hero-skill-sep"> &amp; </span>
+                  <span
+                    className={`vv-hero-skill ${activeSkill === 3 ? "is-active" : ""}`}
+                    onMouseEnter={() => setActiveSkill(3)}
+                  >
+                    writing.
+                  </span>
+                </span>
               </h1>
               <p className="wow fadeInUp" data-wow-delay=".5s">
                 Vak Vāṇī combines a live AI voice coach, script mastery, voice
-                translation, and exam prep — across Nepali, Japanese, Spanish,
-                Korean, Arabic, French, Hindi & English.
+                translation, and exam prep — across any language, including
+                Nepali, Japanese, Spanish, Korean, Arabic & beyond.
               </p>
               <div className="btn-wrapper style1 wow fadeInUp" data-wow-delay=".6s">
-                <a className="theme-btn" href="#">
-                  Get Started Now
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                  >
-                    <g clipPath="url(#clip0_11_22)">
-                      <path
-                        d="M11.6118 3.61182L10.8991 4.32454L14.0706 7.49603H0V8.50398H14.0706L10.8991 11.6754L11.6118 12.3882L16 7.99997L11.6118 3.61182Z"
-                        fill="white"
-                      />
-                    </g>
-                    <defs>
-                      <clipPath id="clip0_11_22">
-                        <rect width="16" height="16" fill="white" />
-                      </clipPath>
-                    </defs>
-                  </svg>
+                <a
+                  className="theme-btn vv-hero-video-btn"
+                  href={HERO_DEMO_WATCH_URL}
+                  aria-label="Watch Vak Vāṇī product demo video"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setVideoOpen(true);
+                  }}
+                >
+                  <i
+                    className="fa-solid fa-circle-play vv-hero-video-btn__icon"
+                    aria-hidden="true"
+                  />
+                  <span>Watch Demo Video</span>
                 </a>
-                <a className="theme-btn style2 wow fadeInUp" data-wow-delay=".2s" href="#">
-                  Download App <i className="fa-brands fa-android" />
+                <a
+                  className="theme-btn style2 wow fadeInUp"
+                  data-wow-delay=".2s"
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.dispatchEvent(
+                      new CustomEvent("vv-contact-preset", {
+                        detail: {
+                          contactType: "CASUAL_LEARNER",
+                          subject: "Early Access / App Download Request",
+                        },
+                      }),
+                    );
+                    document.getElementById("contact")?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "start",
+                    });
+                  }}
+                >
+                  Download App <i className="fa-brands fa-android" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -139,6 +216,47 @@ export default function Hero() {
           </div>
         </div>
       </div>
+      {videoOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="vv-video-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Vak Vāṇī Demo Video"
+            onClick={() => setVideoOpen(false)}
+          >
+            <div
+              className="vv-video-modal__dialog"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="vv-video-modal__bar">
+                <span className="vv-video-modal__title">
+                  <i className="fa-brands fa-youtube" aria-hidden="true" />
+                  <span>Vak Vāṇī — Product Demo</span>
+                </span>
+                <button
+                  type="button"
+                  className="vv-video-modal__close"
+                  onClick={() => setVideoOpen(false)}
+                  aria-label="Close video popup"
+                >
+                  <i className="fa-solid fa-xmark" aria-hidden="true" />
+                </button>
+              </div>
+              <div className="vv-video-modal__frame">
+                <iframe
+                  src={HERO_DEMO_EMBED_URL}
+                  title="Vak Vāṇī Product Demo"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </section>
   );
 }

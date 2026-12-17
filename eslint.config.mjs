@@ -1,10 +1,12 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import firebaseRulesPlugin from "@firebase/eslint-plugin-security-rules";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  firebaseRulesPlugin.configs["flat/recommended"],
   {
     // This is a static template conversion:
     // - plain <img> tags are used intentionally (content copied verbatim

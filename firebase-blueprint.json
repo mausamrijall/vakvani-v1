@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "ContactSubmission": {
+      "title": "ContactSubmission",
+      "description": "A public inquiry submitted through the Vak Vāṇī Contact Us form.",
+      "type": "object",
+      "properties": {
+        "contactType": {
+          "type": "string",
+          "enum": ["STUDENT", "CASUAL_LEARNER", "LANGUAGE_AGENCY"],
+          "description": "Category describing who is contacting Vak Vāṇī."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Full name of the sender."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 180,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Reply email address of the sender."
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Short topic or subject line."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 3000,
+          "description": "Detailed message or inquiry description."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was recorded."
+        }
+      },
+      "required": ["contactType", "name", "email", "subject", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/contact_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/ContactSubmission" },
+      "description": "Write-only public inbox for landing page contact inquiries; reads, updates, and deletes are denied from clients to isolate PII."
+    }
+  }
+}

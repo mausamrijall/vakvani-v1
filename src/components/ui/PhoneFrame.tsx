@@ -622,7 +622,7 @@ function SettingsScreen() {
           <p style={{ fontSize: 10.5, fontWeight: 800, color: "var(--pf-ink)" }}>Account</p>
           <div className="pf-card" style={{ marginTop: 6, display: "flex", flexDirection: "column" }}>
             {[
-              { icon: "fa-user", title: "Learner Profile", sub: "learner@vakvani.com" },
+              { icon: "fa-user", title: "Learner Profile", sub: "learner@vakhvani.com" },
               { icon: "fa-pen", title: "View & edit profile", sub: "Preferences & study stats" },
               { icon: "fa-key", title: "AI Provider", sub: "Connect your own model (BYOK)" },
             ].map((row, i) => (

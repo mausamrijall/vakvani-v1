@@ -1,103 +1,167 @@
 "use client";
 
 import { useState } from "react";
-import { pricingPlans, pricingPeriods } from "@/data/content";
-import CheckIcon from "./ui/CheckIcon";
-
-type Period = "monthly" | "yearly";
+import { pricingTiers, pricingUsageNotes, type PricingTier } from "@/data/content";
 
 export default function Pricing() {
-  const [period, setPeriod] = useState<Period>("monthly");
+  const [notesOpen, setNotesOpen] = useState(false);
+
+  const handleCtaClick = (tier: PricingTier) => {
+    if (tier.contactPreset && typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("vv-contact-preset", {
+          detail: tier.contactPreset,
+        }),
+      );
+    }
+  };
 
   return (
     <section
-      className="pricing-section-3 section-padding fix"
+      className="pricing-section-3 vv-pricing-section section-padding fix"
       style={{ backgroundImage: "url('/assets/images/pricing-bg.jpg')" }}
       id="pricing"
     >
       <div className="container">
-        <div className="section-title text-center mxw-685 mx-auto">
-          <div className="subtitle wow fadeInUp">
-            Our Pricing <img src="/assets/images/icon/fireIcon.svg" alt="icon" />
+        <div className="vv-pricing__header wow fadeInUp" data-wow-delay=".15s">
+          <div className="vv-pricing__pill">
+            <i className="fa-solid fa-coins" aria-hidden="true" />
+            <span>Pay-As-You-Go Credits • No Subscriptions Required</span>
           </div>
-          <h2 className="title wow fadeInUp" data-wow-delay=".3s">
-            Choose The Plans That Suits You!
-          </h2>
-          <p className="text wow fadeInUp" data-wow-delay=".5s">
-            There are many variations of passages of Lorem Ipsum available, but
-            the majority have suffered alteration in some form
+          <h2 className="vv-pricing__title">Simple, Credit-Based Pricing</h2>
+          <p className="vv-pricing__subtitle">
+            Start free with BYOK and built-in native voices, unlock hosted AI
+            voice, games, and AI reviewers with prepaid email-linked credits
+            starting at $5, or partner with us for agency &amp; consultancy
+            solutions.
           </p>
         </div>
 
-        <div className="pricing-wrapper style1">
-          <div className="tab-section d-flex justify-content-center align-items-center">
-            <ul className="nav nav-pills mb-3" id="pills-tab" role="tablist">
-              {pricingPeriods.map((p) => (
-                <li key={p.id} className="nav-item" role="presentation">
-                  <button
-                    className={`nav-link ${period === p.id ? "active" : ""}`}
-                    id={`pills-${p.id}-tab`}
-                    type="button"
-                    role="tab"
-                    aria-selected={period === p.id}
-                    onClick={() => setPeriod(p.id)}
-                  >
-                    {p.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="tab-content" id="pills-tabContent">
-            {pricingPeriods.map((p) => (
-              <div
-                key={p.id}
-                className={`tab-pane fade ${period === p.id ? "active show" : ""}`}
-                id={`pills-${p.id}`}
-                role="tabpanel"
-                aria-labelledby={`pills-${p.id}-tab`}
+        <div className="vv-pricing__grid">
+          {pricingTiers.map((tier, index) => {
+            const isPopular = Boolean(tier.popular);
+            return (
+              <article
+                key={tier.id}
+                className={`vv-pricing-card ${isPopular ? "is-popular" : ""} wow fadeInUp`}
+                data-wow-delay={`${0.18 + index * 0.1}s`}
               >
-                <div className="row gy-5">
-                  {pricingPlans.map((plan) => (
-                    <div key={plan.name} className="col-xl-4 col-md-6">
-                      <div className="pricing-card style1">
-                        <div className="pricing-card-header">
-                          <h6>{plan.name}</h6>
-                          <div className="price-wrapper">
-                            <span className="price">
-                              {p.id === "monthly" ? plan.monthly : plan.yearly}
-                            </span>
-                            <span className="text">
-                              {" "}
-                              / {p.id === "monthly" ? "Per Month" : "Per Year"}
-                            </span>
-                          </div>
-                          <p className="text">{plan.description}</p>
-                        </div>
-                        <div className="pricing-card-body">
-                          <ul className="checklist">
-                            {plan.features.map((feature) => (
-                              <li key={feature.text}>
-                                <CheckIcon tone={feature.tone} /> {feature.text}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        <a
-                          className={`theme-btn ${plan.buttonClass}`}
-                          href="#"
-                        >
-                          {" "}
-                          Get You Free plan{" "}
-                        </a>
-                      </div>
-                    </div>
-                  ))}
+                {tier.badge && (
+                  <div className="vv-pricing-card__badge">
+                    <i className="fa-solid fa-star" aria-hidden="true" />
+                    <span>{tier.badge}</span>
+                  </div>
+                )}
+
+                <div className="vv-pricing-card__head">
+                  <span className="vv-pricing-card__name">{tier.name}</span>
+                  <div className="vv-pricing-card__price-row">
+                    <span className="vv-pricing-card__price">{tier.priceLabel}</span>
+                    <span className="vv-pricing-card__sub">{tier.priceSubtext}</span>
+                  </div>
+                  <p className="vv-pricing-card__desc">{tier.description}</p>
                 </div>
-              </div>
-            ))}
-          </div>
+
+                {tier.creditStrip && (
+                  <div className="vv-pricing-credit-strip">
+                    <strong>{tier.creditStrip.highlight}</strong>
+                    <span>{tier.creditStrip.detail}</span>
+                  </div>
+                )}
+
+                <ul className="vv-pricing-card__list">
+                  {tier.features.map((feature) => {
+                    const key =
+                      typeof feature === "string" ? feature : feature.strong;
+                    return (
+                      <li key={key}>
+                        <span
+                          className="vv-pricing-card__check"
+                          aria-hidden="true"
+                        >
+                          <i className="fa-solid fa-check" />
+                        </span>
+                        <span>
+                          {typeof feature === "string" ? (
+                            feature
+                          ) : (
+                            <>
+                              <strong>{feature.strong}</strong>
+                              {feature.text}
+                            </>
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                {tier.exclusionNote && (
+                  <div className="vv-pricing-card__note is-muted">
+                    <i className="fa-solid fa-circle-minus" aria-hidden="true" />
+                    <span>{tier.exclusionNote}</span>
+                  </div>
+                )}
+
+                {tier.earlyAccessNote && (
+                  <div className="vv-pricing-card__note is-accent">
+                    <i className="fa-solid fa-bolt" aria-hidden="true" />
+                    <span>{tier.earlyAccessNote}</span>
+                  </div>
+                )}
+
+                <div className="vv-pricing-card__footer">
+                  <a
+                    href={tier.ctaHref}
+                    onClick={() => handleCtaClick(tier)}
+                    className={`vv-pricing-cta ${isPopular ? "is-primary" : "is-secondary"}`}
+                  >
+                    <span>{tier.ctaLabel}</span>
+                    <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Expandable Credit Transparency Footnote & Execution Rules */}
+        <div className="vv-pricing-footnote wow fadeInUp" data-wow-delay=".42s">
+          <button
+            type="button"
+            className="vv-pricing-footnote__toggle"
+            aria-expanded={notesOpen}
+            onClick={() => setNotesOpen((v) => !v)}
+          >
+            <span className="vv-pricing-footnote__label">
+              <i className="fa-solid fa-circle-info" aria-hidden="true" />
+              <span>
+                Credit usage transparency &amp; execution rules — BYOK (0
+                credits), hosted voice balance &amp; low-credit protection
+              </span>
+            </span>
+            <i
+              className={`fa-solid fa-chevron-down vv-pricing-footnote__chevron ${
+                notesOpen ? "is-open" : ""
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+
+          {notesOpen && (
+            <div className="vv-pricing-footnote__grid">
+              {pricingUsageNotes.map((item) => (
+                <div key={item.title} className="vv-pricing-footnote__item">
+                  <strong>{item.title}</strong>
+                  <p>
+                    {item.prefix}
+                    {item.highlight && <strong>{item.highlight}</strong>}
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

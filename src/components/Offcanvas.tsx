@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { COMPANY_CONFIG } from "@/components/CompanyLeadership";
 import { BRAND, navLinks } from "@/data/content";
 
 interface OffcanvasProps {
@@ -9,17 +10,30 @@ interface OffcanvasProps {
 }
 
 const contactItems = [
-  { icon: "fal fa-map-marker-alt", label: "Main Street, Melbourne, Australia", href: "#" },
-  { icon: "fal fa-envelope", label: "info@example.com", href: "mailto:info@example.com" },
-  { icon: "fal fa-clock", label: "Mod-friday, 09am -05pm", href: "#" },
-  { icon: "far fa-phone", label: "+11002345909", href: "tel:+11002345909" },
-];
-
-const socials = [
-  { icon: "fab fa-facebook-f", label: "Facebook" },
-  { icon: "fab fa-twitter", label: "Twitter" },
-  { icon: "fab fa-youtube", label: "YouTube" },
-  { icon: "fab fa-linkedin-in", label: "LinkedIn" },
+  {
+    icon: "fal fa-map-marker-alt",
+    label: `${COMPANY_CONFIG.company.name} · ${COMPANY_CONFIG.company.location}`,
+    href: "/#company",
+    external: false,
+  },
+  {
+    icon: "fal fa-envelope",
+    label: COMPANY_CONFIG.product.email,
+    href: `mailto:${COMPANY_CONFIG.product.email}`,
+    external: false,
+  },
+  {
+    icon: "far fa-phone",
+    label: "9761874119",
+    href: "tel:+9779761874119",
+    external: false,
+  },
+  {
+    icon: "fal fa-globe",
+    label: COMPANY_CONFIG.company.websiteDisplay,
+    href: COMPANY_CONFIG.company.websiteUrl,
+    external: true,
+  },
 ];
 
 export default function Offcanvas({ open, onClose }: OffcanvasProps) {
@@ -32,8 +46,12 @@ export default function Offcanvas({ open, onClose }: OffcanvasProps) {
       <aside className={`vv-drawer ${open ? "is-open" : ""}`} aria-hidden={!open}>
         <div className="vv-drawer__top">
           <Link href="/" className="vv-brand" onClick={onClose}>
-            <span className="vv-brand__mark">
-              <i className="fa-solid fa-bolt" />
+            <span className="vv-brand__mark vv-brand__mark--logo">
+              <img
+                src="/assets/aistudio/Gemini_Generated_Image_9fld2s9fld2s9fld_dfbb5160.jpeg"
+                alt={`${BRAND} logo`}
+                className="vv-brand__logo"
+              />
             </span>
             <span className="vv-brand__name">{BRAND}</span>
           </Link>
@@ -48,23 +66,23 @@ export default function Offcanvas({ open, onClose }: OffcanvasProps) {
         </div>
 
         <p className="vv-drawer__desc">
-          Nullam dignissim, ante scelerisque the is euismod fermentum odio sem
-          semper the is erat, a feugiat leo urna eget eros.
+          Master speaking, reading, listening, and writing in any language with
+          an AI voice coach, word games, and structured courses.
         </p>
 
         <ul className="vv-drawer__nav">
           <li>
-            <Link href="/" onClick={onClose}>
+            <Link href="/#hero" onClick={onClose}>
               Home
               <i className="fa-solid fa-angle-right" style={{ fontSize: 12 }} />
             </Link>
           </li>
           {navLinks.map((item) => (
             <li key={item.label}>
-              <a href={item.href} onClick={onClose}>
+              <Link href={`/${item.href}`} onClick={onClose}>
                 {item.label}
                 <i className="fa-solid fa-angle-right" style={{ fontSize: 12 }} />
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -73,22 +91,43 @@ export default function Offcanvas({ open, onClose }: OffcanvasProps) {
           <h4>Contact Info</h4>
           {contactItems.map((item) => (
             <div key={item.label} className="vv-drawer__contact-item">
-              <i className={item.icon} />
-              <a href={item.href}>{item.label}</a>
+              <i className={item.icon} aria-hidden="true" />
+              {item.external ? (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onClose}
+                >
+                  {item.label}
+                </a>
+              ) : item.href.startsWith("/") ? (
+                <Link href={item.href} onClick={onClose}>
+                  {item.label}
+                </Link>
+              ) : (
+                <a href={item.href}>{item.label}</a>
+              )}
             </div>
           ))}
         </div>
 
-        <a href="#" className="theme-btn vv-drawer__cta">
+        <Link href="/#pricing" className="theme-btn vv-drawer__cta" onClick={onClose}>
           <span>
-            Get A Quote<i className="fa-solid fa-arrow-right-long" />
+            Get Started Free<i className="fa-solid fa-arrow-right-long" />
           </span>
-        </a>
+        </Link>
 
         <div className="vv-drawer__socials">
-          {socials.map((s) => (
-            <a key={s.label} href="#" aria-label={s.label}>
-              <i className={s.icon} />
+          {COMPANY_CONFIG.product.socials.map((s) => (
+            <a
+              key={s.id}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${BRAND} on ${s.label}`}
+            >
+              <i className={s.icon} aria-hidden="true" />
             </a>
           ))}
         </div>

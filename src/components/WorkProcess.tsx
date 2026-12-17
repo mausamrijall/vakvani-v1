@@ -1,15 +1,5 @@
 import { workSteps } from "@/data/content";
-import CodeBlock from "./ui/CodeBlock";
-
-const processSnippet = [
-  "# pipeline: research -> optimize -> ship",
-  "research --datasets languages/*.csv \\",
-  "  --patterns pronunciation-rules.json",
-  "optimize --model gemini-2.5-pro \\",
-  "  --target-device android,ios,web",
-  "ship --cohort live-students-v1",
-  "status -> all checks passed ✦",
-];
+import PhoneFrame from "./ui/PhoneFrame";
 
 const delays = [".2s", ".4s", ".2s", ".4s"];
 
@@ -26,14 +16,13 @@ export default function WorkProcess() {
           </h2>
         </div>
         <div className="how-work-wrapper">
-          <div className="row g-4">
+          <div className="row g-4 align-items-center">
             <div className="col-lg-8">
               <div className="how-work-content">
                 <p className="text wow fadeInUp">
-                  There are many variations of passages of Lorem Ipsum
-                  available, but the majority have suffered alteration in some
-                  form, by injected humour, or randomised words which don't look
-                  even slightly
+                  Start speaking from day one with guided daily prompts,
+                  interactive script drills, and instant AI feedback built
+                  around real-world conversations and exam goals.
                 </p>
                 <div className="row g-4">
                   {workSteps.map((step, index) => (
@@ -55,8 +44,11 @@ export default function WorkProcess() {
               </div>
             </div>
             <div className="col-lg-4 wow fadeInUp" data-wow-delay=".3s">
-              <div className="gap-image">
-                <CodeBlock title="process.sh" badge="SH" lines={processSnippet} />
+              <div
+                className="gap-image"
+                style={{ display: "flex", justifyContent: "center" }}
+              >
+                <PhoneFrame screen="speakingStudio" />
               </div>
             </div>
           </div>

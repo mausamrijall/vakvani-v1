@@ -40,8 +40,8 @@ export const navLinks = [
   { label: "Features", href: "#features" },
   { label: "Screens", href: "#screens" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Testimonial", href: "#testimonial" },
-  { label: "Blog", href: "#blog" },
+  { label: "Company", href: "#company" },
+  { label: "Contact", href: "#contact" },
 ];
 
 /* ---------- About ---------- */
@@ -114,7 +114,7 @@ export const workSteps: WorkStep[] = [
   {
     number: "01",
     title: "Pick a language",
-    text: "Choose from Nepali, Japanese, Spanish, Korean, Arabic, French, Hindi & English.",
+    text: "Choose any language — from Nepali and Japanese to Spanish, Korean, Arabic & beyond.",
   },
   {
     number: "02",
@@ -134,89 +134,183 @@ export const workSteps: WorkStep[] = [
 ];
 
 /* ---------- Pricing ---------- */
-export interface PricingFeature {
-  text: string;
-  tone: "green" | "gray";
-}
+export type PricingFeatureItem =
+  | string
+  | {
+      strong: string;
+      text: string;
+    };
 
-export interface PricingPlan {
+export interface PricingTier {
+  id: "free" | "credits" | "agency";
   name: string;
-  monthly: string;
-  yearly: string;
+  priceLabel: string;
+  priceSubtext: string;
+  badge?: string;
+  popular?: boolean;
   description: string;
-  features: PricingFeature[];
-  buttonClass: string;
+  creditStrip?: {
+    highlight: string;
+    detail: string;
+  };
+  features: PricingFeatureItem[];
+  exclusionNote?: string;
+  earlyAccessNote?: string;
+  ctaLabel: string;
+  ctaHref: string;
+  contactPreset?: {
+    contactType: "STUDENT" | "CASUAL_LEARNER" | "LANGUAGE_AGENCY";
+    subject: string;
+    message: string;
+  };
 }
 
-export const pricingPlans: PricingPlan[] = [
+export const pricingTiers: PricingTier[] = [
   {
-    name: "Basic Plan",
-    monthly: "$14.99",
-    yearly: "$34.99",
+    id: "free",
+    name: "Free",
+    priceLabel: "$0",
+    priceSubtext: "BYOK & Native",
     description:
-      "There are many variations of passages of Lorem Ipsum available, but the majority",
+      "Start learning immediately using your own AI keys and built-in native audio with zero platform fees.",
     features: [
-      { text: "7 days free access", tone: "green" },
-      { text: "Maximum of 5 collaborators", tone: "green" },
-      { text: "Cloud backup 1GB", tone: "green" },
-      { text: "Maximum 50 tasks per week", tone: "gray" },
-      { text: "100+ HTML UI Elements", tone: "gray" },
-      { text: "Updates for 1 Year", tone: "gray" },
+      "Bring Your Own AI Key (BYOK) for AI chat & tutoring",
+      {
+        strong: "AI Reviewer included for free with BYOK",
+        text: " (0 Vakhvani credits — your own API key runs reading, writing, grammar & course reviews)",
+      },
+      "Native voices & native voice recognition",
+      "Core script, alphabet & phonics practice",
+      "Starter tests & basic exercises",
     ],
-    buttonClass: "style5",
+    exclusionNote:
+      "Hosted AI voice-to-text (STT) & hosted AI text-to-speech (TTS) are not included on Free.",
+    ctaLabel: "Start Free",
+    ctaHref: "#screens",
   },
   {
-    name: "Standard Plan",
-    monthly: "$19.99",
-    yearly: "$64.99",
+    id: "credits",
+    name: "Learner Credits",
+    priceLabel: "Starting at $5",
+    priceSubtext: "Pay-As-You-Go",
+    badge: "Most Popular • No Subscription",
+    popular: true,
     description:
-      "There are many variations of passages of Lorem Ipsum available, but the majority",
+      "No BYOK needed. One flexible credit balance tied to your email unlocks hosted AI voice, natural speech, multi-variety games, and AI reviews across courses—ready on web and mobile at launch.",
+    creditStrip: {
+      highlight: "$5 = 500 Credits",
+      detail: "Larger packs add bonus credits • Transparent usage per feature",
+    },
     features: [
-      { text: "7 days free access", tone: "green" },
-      { text: "Maximum of 5 collaborators", tone: "green" },
-      { text: "Cloud backup 1GB", tone: "green" },
-      { text: "Maximum 50 tasks per week", tone: "green" },
-      { text: "100+ HTML UI Elements", tone: "green" },
-      { text: "Updates for 1 Year", tone: "green" },
+      "Hosted AI Voice-to-Text (STT) & natural AI Text-to-Speech (TTS)",
+      "AI Reviewer across reading, writing, grammar, vocabulary & course sections",
+      "Multi-variety interactive word & language games",
+      "Beginner to Advanced guided practice sessions",
+      "Credits tied to your email (top up anytime when credits run out)",
     ],
-    buttonClass: "style4",
+    earlyAccessNote: "Credits never expire • Billing opens at public launch",
+    ctaLabel: "Reserve Early Credits",
+    ctaHref: "#contact",
+    contactPreset: {
+      contactType: "CASUAL_LEARNER",
+      subject: "Reserve Early Learner Credits ($5 = 500 Credits)",
+      message:
+        "Hi Vak Vāṇī team, I'd like to reserve early-access Learner Credits ($5+ pay-as-you-go) linked to my email when billing opens at launch.",
+    },
   },
   {
-    name: "Premium Plan",
-    monthly: "$24.99",
-    yearly: "$84.99",
+    id: "agency",
+    name: "Agencies & Consultancy",
+    priceLabel: "Custom",
+    priceSubtext: "Tailored Cohorts",
     description:
-      "There are many variations of passages of Lorem Ipsum available, but the majority",
+      "Partner directly with our team for language agencies, schools, custom curricula, and tailored deployments.",
     features: [
-      { text: "7 days free access", tone: "green" },
-      { text: "Maximum of 5 collaborators", tone: "green" },
-      { text: "Cloud backup 1GB", tone: "green" },
-      { text: "Maximum 50 tasks per week", tone: "green" },
-      { text: "100+ HTML UI Elements", tone: "green" },
-      { text: "Updates for 1 Year", tone: "green" },
+      "Direct discovery & consultancy scoping",
+      "Multi-student cohorts, courses & exam tools",
+      "Custom agency workflows & dedicated onboarding",
+      "Flexible volume pricing & priority support",
     ],
-    buttonClass: "style5",
+    ctaLabel: "Contact Us",
+    ctaHref: "#contact",
+    contactPreset: {
+      contactType: "LANGUAGE_AGENCY",
+      subject: "Language Agency & Consultancy Partnership Inquiry",
+      message:
+        "Hello Vak Vāṇī team, our organization would like to discuss multi-student cohorts, custom curricula, and agency pricing.",
+    },
   },
 ];
 
-export const pricingPeriods = [
-  { id: "monthly" as const, label: "Monthly" },
-  { id: "yearly" as const, label: "Yearly" },
+export interface PricingUsageNote {
+  title: string;
+  prefix?: string;
+  highlight?: string;
+  detail: string;
+}
+
+export const pricingUsageNotes: PricingUsageNote[] = [
+  {
+    title: "0 Credits Always",
+    detail:
+      "Bring-your-own-key (BYOK) AI chat, tutoring, and AI Reviewer checks—along with device native voices, native voice recognition, and core script drills—always cost 0 Vakhvani credits.",
+  },
+  {
+    title: "One Shared Balance",
+    detail:
+      "Hosted AI voice-to-text (STT) minutes, natural AI TTS audio, hosted AI reviewer checks, and hosted game/practice turns draw transparently from the same email-linked credit balance.",
+  },
+  {
+    title: "Low-Balance BYOK Protection",
+    prefix: "Under ",
+    highlight: "100 remaining credits",
+    detail:
+      ", users are prompted to switch to BYOK for chat & reviews (or top up) so remaining credits stay usable for backend voice.",
+  },
+  {
+    title: "Zero Recurring Lock-In",
+    detail:
+      "Start with $5 (500 credits), keep unused credits indefinitely with no monthly subscription, and top up only when needed.",
+  },
 ];
 
 /* ---------- Counter ---------- */
 export interface CounterStat {
-  value: number;
-  suffix: string;
+  badge: string;
+  value: number | string;
+  unit?: string;
   label: string;
   delay: string;
 }
 
 export const counterStats: CounterStat[] = [
-  { value: 56, suffix: "+", label: "Customers visit app every month", delay: ".2s" },
-  { value: 32, suffix: "+", label: "Total downloads of our app", delay: ".4s" },
-  { value: 156, suffix: "k", label: "Total Members of App Users", delay: ".6s" },
-  { value: 42, suffix: "+", label: "Satisfaction rate from our customers", delay: ".8s" },
+  {
+    badge: "BYOK + Native",
+    value: 0,
+    unit: "Credits",
+    label: "For native voice & own AI keys, including BYOK AI Reviewer.",
+    delay: ".2s",
+  },
+  {
+    badge: "$5+ Packs",
+    value: 500,
+    unit: "Credits",
+    label: "Starter credits pack planned for hosted AI voice, games & reviews.",
+    delay: ".4s",
+  },
+  {
+    badge: "Voice Safeguard",
+    value: 100,
+    unit: "Credits",
+    label: "Low-balance threshold keeping remaining credits focused on backend voice.",
+    delay: ".6s",
+  },
+  {
+    badge: "Early Access",
+    value: "Open",
+    label: "For learners & language agencies via waitlist and contact.",
+    delay: ".8s",
+  },
 ];
 
 /* ---------- What we do ---------- */
@@ -355,8 +449,8 @@ export const vakhvaniFeatureItems: Record<
   courses: [
     {
       icon: "fa-solid fa-globe",
-      title: "8 Language Tracks",
-      description: "Learn Nepali, Japanese, Spanish, Korean, Arabic, French, Hindi & English.",
+      title: "Any Language Track",
+      description: "Learn any language — from Nepali and Japanese to Spanish, Korean, Arabic & beyond.",
     },
     {
       icon: "fa-solid fa-chalkboard-user",
@@ -453,19 +547,19 @@ export const blogPosts: BlogPost[] = [
 
 /* ---------- Footer ---------- */
 export const footerPages = [
-  { label: "Home", href: "/" },
-  { label: "Features", href: "#features" },
-  { label: "Screens", href: "#screens" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Testimonial", href: "#testimonial" },
-  { label: "Blog", href: "#blog" },
+  { label: "Home", href: "/#hero" },
+  { label: "About", href: "/#about" },
+  { label: "Features", href: "/#features" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Screens", href: "/#screens" },
+  { label: "Company", href: "/#company" },
 ];
 
 export const footerUtilityPages = [
-  { label: "Courses", href: "#screens" },
-  { label: "Exams", href: "#screens" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#" },
-  { label: "Privacy", href: "#" },
-  { label: "Support", href: "#" },
+  { label: "Courses", href: "/#screens" },
+  { label: "Exams", href: "/#screens" },
+  { label: "Support", href: "/#contact" },
+  { label: "Contact", href: "/#contact" },
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "Privacy", href: "/privacy" },
 ];
