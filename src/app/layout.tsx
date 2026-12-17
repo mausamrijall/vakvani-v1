@@ -30,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
         {/* Set the theme before first paint to avoid a flash.
             Defaults to dark; persists user choice in localStorage. */}

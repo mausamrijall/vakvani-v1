@@ -27,9 +27,9 @@ export default function Preloader() {
       <div className="animation-preloader">
         <div className="spinner" />
         <div className="txt-loading">
-          {LOADING_LETTERS.map((letter) => (
+          {LOADING_LETTERS.map((letter, index) => (
             <span
-              key={letter.label}
+              key={`${letter.label}-${index}`}
               data-text-preloader={letter.text}
               className="letters-loading"
             >

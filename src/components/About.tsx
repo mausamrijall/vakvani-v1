@@ -1,5 +1,6 @@
 import { aboutFeatures } from "@/data/content";
 import { previewScreens } from "@/data/previewScreens";
+import AtomicGlobe from "./AtomicGlobe";
 import PhoneFrame from "./ui/PhoneFrame";
 
 const aboutScreen = previewScreens.find((s) => s.id === "homeMomentum") ?? previewScreens[0];
@@ -25,11 +26,11 @@ export default function About() {
   return (
     <section className="about-section-3 fix section-padding" id="about">
       <div className="about-shape">
-        <img src="/assets/images/about/shape.png" alt="img" />
+        <AtomicGlobe />
       </div>
       <div className="container">
         <div className="about-wrapper-3">
-          <div className="row g-4 align-items-center">
+          <div className="row g-4 align-items-stretch">
             <div className="col-lg-6">
               <div className="about-image">
                 <div className="about-screen">
@@ -73,7 +74,10 @@ export default function About() {
                 <ul className="wow fadeInUp" data-wow-delay=".3s">
                   {aboutFeatures.map((item) => (
                     <li key={item.title}>
-                      {hexIcon} <b>{item.title}</b> <span>{item.desc}</span>
+                      {hexIcon}
+                      <div>
+                        <b>{item.title}</b> <span>{item.desc}</span>
+                      </div>
                     </li>
                   ))}
                 </ul>

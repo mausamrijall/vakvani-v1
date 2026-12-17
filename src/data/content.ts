@@ -231,26 +231,160 @@ export const whatWeDoItems = [
   },
 ];
 
-/* ---------- Technology ---------- */
-export interface TechItem {
-  img: string;
-  title: string;
+/* ---------- Vakhvani Features Showcase ---------- */
+export type VakhvaniFeatureTabId = "beginner" | "video" | "voice" | "courses";
+
+export interface VakhvaniFeatureTab {
+  id: VakhvaniFeatureTabId;
+  label: string;
 }
 
-export const techItems: TechItem[] = [
-  { img: "/assets/images/icon/html.png", title: "HTML5" },
-  { img: "/assets/images/icon/css.png", title: "CSS3" },
-  { img: "/assets/images/icon/sass.png", title: "Sass" },
-  { img: "/assets/images/icon/js.png", title: "JavaScript" },
-  { img: "/assets/images/icon/typescript.png", title: "TypeScript" },
-  { img: "/assets/images/icon/react.png", title: "React" },
-  { img: "/assets/images/icon/nextjs.png", title: "Next.js" },
+export interface VakhvaniFeatureCard {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export const vakhvaniFeatureTabs: VakhvaniFeatureTab[] = [
+  { id: "beginner", label: "Beginner & Word Games" },
+  { id: "video", label: "Video & Grammar" },
+  { id: "voice", label: "AI Voice Coach" },
+  { id: "courses", label: "Courses & Lessons" },
 ];
 
-export const techTabs = [
-  { id: "frontend" as const, label: "Front End" },
-  { id: "backend" as const, label: "Back End" },
-];
+export const vakhvaniFeatureItems: Record<
+  VakhvaniFeatureTabId,
+  VakhvaniFeatureCard[]
+> = {
+  beginner: [
+    {
+      icon: "fa-solid fa-font",
+      title: "Alphabet & Script Studio",
+      description: "Learn Devanagari, Hiragana, Hangul & Arabic strokes step by step.",
+    },
+    {
+      icon: "fa-solid fa-spell-check",
+      title: "Vowels & Consonants",
+      description: "Hear native audio for every vowel, consonant, and syllable blend.",
+    },
+    {
+      icon: "fa-solid fa-border-all",
+      title: "8×8 Word Blast",
+      description: "Spot hidden vocabulary across an 8×8 letter grid with live scoring.",
+    },
+    {
+      icon: "fa-solid fa-pen-nib",
+      title: "Reading & Writing Drills",
+      description: "Build script fluency with guided character recognition and prompts.",
+    },
+    {
+      icon: "fa-solid fa-layer-group",
+      title: "Script & Word Bank",
+      description: "Review curated word cards with native script, romanization, and audio.",
+    },
+    {
+      icon: "fa-solid fa-fire",
+      title: "Daily Streak Momentum",
+      description: "Stay consistent with 15-minute daily goals and shuffleable challenges.",
+    },
+  ],
+  video: [
+    {
+      icon: "fa-solid fa-circle-play",
+      title: "Video Phrase Lessons",
+      description: "Watch short native clips explaining real conversations and cultural cues.",
+    },
+    {
+      icon: "fa-solid fa-sitemap",
+      title: "Grammar Checkpoints",
+      description: "Progress through 3-level grammar paths from foundations to fluency.",
+    },
+    {
+      icon: "fa-solid fa-puzzle-piece",
+      title: "Sentence Structure",
+      description: "Master particles, verb endings, and natural word order step by step.",
+    },
+    {
+      icon: "fa-solid fa-volume-high",
+      title: "Pronunciation Clarity",
+      description: "Slow down native audio to hear syllable stress, pitch, and rhythm.",
+    },
+    {
+      icon: "fa-solid fa-book-open",
+      title: "Reading Comprehension",
+      description: "Practice short passages with inline glosses and instant explanations.",
+    },
+    {
+      icon: "fa-solid fa-check-double",
+      title: "Grammar Rule Checks",
+      description: "Test key grammar patterns with immediate feedback on every answer.",
+    },
+  ],
+  voice: [
+    {
+      icon: "fa-solid fa-microphone",
+      title: "Live Voice Conversations",
+      description: "Speak naturally with an AI coach that replies in text and voice.",
+    },
+    {
+      icon: "fa-solid fa-language",
+      title: "Instant Voice Translation",
+      description: "Speak in one language and hear natural translations in another.",
+    },
+    {
+      icon: "fa-solid fa-wand-magic-sparkles",
+      title: "Syllable-Level Feedback",
+      description: "Get clear pronunciation scoring and corrections on every spoken phrase.",
+    },
+    {
+      icon: "fa-solid fa-headset",
+      title: "Guided Speaking Studio",
+      description: "Record, replay, and compare your voice against native speaker audio.",
+    },
+    {
+      icon: "fa-solid fa-comments",
+      title: "Saved Chat History",
+      description: "Revisit past roleplays, café dialogues, and travel coaching anytime.",
+    },
+    {
+      icon: "fa-solid fa-key",
+      title: "BYOK AI Freedom",
+      description: "Connect OpenAI, Anthropic, Gemini, or OpenRouter keys for private use.",
+    },
+  ],
+  courses: [
+    {
+      icon: "fa-solid fa-globe",
+      title: "8 Language Tracks",
+      description: "Learn Nepali, Japanese, Spanish, Korean, Arabic, French, Hindi & English.",
+    },
+    {
+      icon: "fa-solid fa-chalkboard-user",
+      title: "Live Instructor Cohorts",
+      description: "Join small-group classes synced directly to your in-app chapters.",
+    },
+    {
+      icon: "fa-solid fa-award",
+      title: "IELTS & PTE Mock Exams",
+      description: "Practice timed reading, writing, and speaking mocks with instant scoring.",
+    },
+    {
+      icon: "fa-solid fa-sliders",
+      title: "Adaptive Skill Levels",
+      description: "Tailor lessons from beginner script foundations to exam-ready fluency.",
+    },
+    {
+      icon: "fa-solid fa-chart-line",
+      title: "Progress & Score Tracking",
+      description: "Follow live score, streak, and mastered word metrics in one view.",
+    },
+    {
+      icon: "fa-solid fa-bolt",
+      title: "15-Minute Daily Flow",
+      description: "Complete focused lessons built to fit comfortably into everyday routines.",
+    },
+  ],
+};
 
 /* ---------- Testimonial ---------- */
 export interface Testimonial {
